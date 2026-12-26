@@ -1,0 +1,21 @@
+[package]
+name = "kleinanzeigen-mcp"
+version = "0.1.0"
+edition = "2024"
+description = "MCP server for searching Kleinanzeigen.de classifieds"
+
+[dependencies]
+rmcp = { version = "2.0", features = ["server", "macros", "transport-io"] }
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "cookies", "gzip", "brotli", "json"] }
+scraper = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+url = "2"
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+schemars = "1"
+
+[dev-dependencies]
